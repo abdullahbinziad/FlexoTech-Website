@@ -1,0 +1,118 @@
+/* Contact details, quote form, service pages, about page, and testimonials. */
+
+.visually-hidden { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Placeholder text: details Belful still has to supply. */
+.placeholder { display: inline; padding: 1px 6px; border: 1px dashed var(--highlight); border-radius: var(--radius-sm); background: color-mix(in srgb, var(--highlight) 14%, transparent); color: var(--ink); font-style: normal; }
+.placeholder-tag { font: 700 10px/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--on-highlight); background: var(--highlight); border-radius: 3px; padding: 2px 4px; vertical-align: 2px; }
+.placeholder-block { display: block; padding: 12px 14px; margin: 0 0 18px; line-height: 1.6; }
+.panel p.placeholder-block, .tinted p.placeholder-block { color: var(--ink); }
+.footer .placeholder { color: var(--on-navy); background: color-mix(in srgb, var(--highlight) 22%, transparent); }
+
+/* Contact list */
+.contact-icon { width: 20px; height: 20px; flex: none; }
+.contact-list { display: grid; gap: 14px; margin: 0 0 24px; }
+.contact-list > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: start; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.contact-list dt { display: flex; align-items: center; gap: 9px; color: var(--accent); font-weight: 700; }
+.contact-list dd { margin: 0; overflow-wrap: anywhere; }
+.contact-list dd a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.contact-list-compact { gap: 8px; margin: 0; font-size: 14px; }
+.contact-list-compact > div { grid-template-columns: 22px minmax(0, 1fr); gap: 8px; padding: 0; border: 0; }
+.contact-list-compact dt span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.footer .contact-list-compact dt { color: var(--highlight); }
+.footer .contact-list-compact dd, .footer .contact-list-compact dd a { color: var(--navy-muted); font-weight: 400; margin: 0; display: inline; }
+.footer-grid .contact-list-compact a:not(.brand) { display: inline; margin: 0; }
+.footer-grid h2 + .contact-list-compact { margin-top: 0; }
+.footer-grid div > p + h2 { margin-top: 24px; }
+
+.contact-buttons, .hero-actions, .quote-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.hero-actions { margin-top: 26px; }
+.button.whatsapp { background: #1f7a4d; color: #fff; }
+.button.whatsapp:hover { background: #17603c; }
+.button .contact-icon { width: 18px; height: 18px; }
+
+.contact-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(26px, 5vw, 70px); align-items: start; }
+.contact-info h2 { margin-top: 0; }
+.contact-info .contact-buttons { margin-bottom: 28px; }
+.map-figure { margin: 0; }
+.map-figure figcaption { margin-top: 10px; }
+.map-frame { display: block; width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--tint); }
+.map-placeholder { display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; color: var(--muted); }
+.map-placeholder .contact-icon { width: 40px; height: 40px; color: var(--accent); }
+
+/* Quote form (extends .brief) */
+.quote-form { position: relative; }
+.quote-form h2 { margin-top: 0; }
+.quote-form abbr { color: var(--accent); text-decoration: none; }
+.quote-form textarea::placeholder { color: var(--muted); }
+.quote-status:empty { display: none; }
+.quote-status { margin-top: 16px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--tint); color: var(--ink); font-weight: 700; }
+.panel .quote-status, .tinted .quote-status { color: var(--ink); }
+.quote-privacy { margin: 14px 0 0; font-size: 14px; }
+.quote-section .brief { max-width: 860px; margin-inline: auto; }
+
+/* Service pages */
+.status-badge { display: inline-block; width: fit-content; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--highlight); color: var(--on-highlight); font: 700 12px/1.4 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; }
+.page-hero .status-badge { margin-top: 18px; color: var(--on-highlight); }
+.service-card .status-badge { margin-left: 10px; vertical-align: 1px; }
+.service-price { margin-top: 10px; font-weight: 700; }
+.panel .service-price { color: var(--accent); }
+.service-group-title { margin-top: clamp(40px, 6vw, 70px); }
+.service-intro { font-size: 20px; }
+.panel .service-intro { color: var(--ink); }
+.price-card { position: sticky; top: 24px; }
+.price-card .button { margin-top: 20px; }
+.price-figure { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 0 0 12px; }
+.price-figure strong { font-size: clamp(32px, 4vw, 44px); color: var(--accent); letter-spacing: -.02em; }
+.price-figure .placeholder { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding: 6px 10px; }
+.price-from, .price-unit { color: var(--muted); font-weight: 700; }
+.panel .price-figure.price-on-request { color: var(--ink); font-size: 20px; font-weight: 700; }
+
+.service-section { margin-top: clamp(48px, 7vw, 90px); }
+.deliverable-grid, .process-steps, .service-chips, .testimonial-grid, .team-grid { list-style: none; padding: 0; margin: 0; }
+.deliverable-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.deliverable-grid h3 { margin: 0 0 8px; font-size: 20px; }
+.process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; counter-reset: step; }
+.process-steps li { padding: 20px 20px 20px 0; border-top: 2px solid var(--accent); margin-right: 16px; }
+.process-steps h3 { margin: 8px 0; font-size: 19px; }
+.faq-list { max-width: 900px; }
+.faq-list summary strong { font-size: clamp(17px, 1.8vw, 20px); }
+.service-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.service-chips a { display: inline-flex; gap: 6px; padding: 10px 16px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font-weight: 700; }
+.service-chips a:hover { border-color: var(--accent); color: var(--accent); }
+.service-chips span { color: var(--accent); }
+
+/* About page */
+.about-subhead { margin-top: clamp(44px, 6vw, 80px); }
+.about-lines h3 a:hover { color: var(--accent); }
+.team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.team-card { display: grid; gap: 8px; justify-items: start; }
+.team-card > span:last-child { color: var(--muted); }
+.team-photo { width: 84px; height: 84px; border-radius: 50%; border: 2px dashed var(--highlight); background: var(--tint); }
+.company-details { margin: 0; display: grid; gap: 0; }
+.company-details > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.company-details dt { font-weight: 700; color: var(--muted); }
+.company-details dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Testimonials */
+.testimonials { background: var(--canvas); }
+.testimonial-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+.testimonial figure { margin: 0; display: grid; gap: 14px; height: 100%; }
+.testimonial blockquote { margin: 0; font-size: 18px; line-height: 1.6; }
+.testimonial figcaption { display: grid; gap: 2px; }
+.testimonial figcaption span { color: var(--muted); font-size: 14px; }
+.stars { margin: 0 0 12px; color: var(--highlight); letter-spacing: 3px; font-size: 18px; }
+.testimonial-empty { border-style: dashed; }
+
+@media (max-width: 1120px) {
+  .deliverable-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .contact-page, .testimonial-grid, .team-grid { grid-template-columns: 1fr; }
+  .price-card { position: static; }
+}
+@media (max-width: 560px) {
+  .deliverable-grid { grid-template-columns: 1fr; }
+  .contact-list > div, .company-details > div { grid-template-columns: 1fr; gap: 4px; }
+  .process-steps li { margin-right: 0; padding-right: 0; }
+}

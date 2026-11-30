@@ -1,4 +1,7 @@
-import SitePage, { detailParams, pageMetadata } from '@/app/site-page';
+import { notFound } from 'next/navigation';
+import { services } from '@/lib/content';
+import ServiceDetail from '@/app/service-detail';
+import { detailParams, pageMetadata } from '@/app/site-page';
 
 export const dynamicParams = false;
 
@@ -13,5 +16,7 @@ export async function generateMetadata({ params }) {
 
 export default async function Page({ params }) {
   const { lang, id } = await params;
-  return <SitePage lang={lang} section="services" id={id} />;
+  const service = services(lang).find((entry) => entry.id === id);
+  if (!service) notFound();
+  return <ServiceDetail lang={lang} service={service} />;
 }

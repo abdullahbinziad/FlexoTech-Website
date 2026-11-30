@@ -1,14 +1,14 @@
 import { notFound } from 'next/navigation';
-import { guides, guideUrl, industries, industryUrl, roles, services, siteUrl } from '@/lib/content';
+import { industries, industryUrl, roles, services, siteUrl } from '@/lib/content';
 import { getDictionary } from '@/lib/dictionary';
 import { alternates, localize, ogLocale } from '@/lib/i18n';
-import Brief from './brief';
+import { ContactButtons, ContactList, OfficeMap } from './contact-details';
 import JsonLd from './json-ld';
 import ServiceGrid from './service-grid';
+import Quote from './quote';
 
 const detailPages = {
   services: (lang) => services(lang),
-  insights: (lang) => guides(lang),
 };
 
 function pagePath(section, id) {
@@ -36,15 +36,22 @@ export function pageMetadata(lang, section, id) {
 
 // Title, description, canonical URL and hreflang links for one page.
 // `path` is the English path; the Bangla URL is derived from it.
-export function pageSeo(lang, title, summary, path) {
+export function pageSeo(lang, title, summary, path, { type = 'website', ...openGraph } = {}) {
   const url = localize(lang, path);
   return {
     title,
     description: summary,
-    openGraph: { title, description: summary, siteName: 'Belful Technologies', locale: ogLocale[lang], ...(siteUrl ? { url } : {}) },
-    ...(siteUrl ? { alternates: alternates(lang, path) } : {}),
+    openGraph: {
+      title, description: summary, siteName: 'Belful Technologies', locale: ogLocale[lang], type, images: [ogImage(lang)],
+      ...openGraph, ...(siteUrl ? { url } : {}),
+    },
+    twitter: { card: 'summary_large_image', title, description: summary, images: [ogImage(lang).url] },
+    ...(siteUrl ? { alternates: { ...alternates(lang, path), types: feedTypes(lang) } } : {}),
   };
 }
+
+export const ogImage = (lang) => ({ url: lang === 'bn' ? '/og-bn.jpg' : '/og.jpg', width: 1200, height: 630, alt: 'Belful Technologies' });
+export const feedTypes = (lang) => ({ 'application/rss+xml': lang === 'bn' ? '/feed-bn.xml' : '/feed.xml' });
 
 function StartProject({ lang }) {
   return <a className="button primary" href={localize(lang, '/contact/')}>{getDictionary(lang).page.startProject} <span aria-hidden="true">↗</span></a>;
@@ -84,35 +91,20 @@ function Directory({ lang, page }) {
       return <><div className="cards">{roles(lang).map(({ id, title, jobs }) => <article className="card" id={id} key={id}>
         <h2>{title}</h2><ul>{jobs.map((job) => <li key={job}>{job}</li>)}</ul>
       </article>)}</div><StartProject lang={lang} /></>;
-    case 'insights':
-      return <div className="cards guide-cards">{guides(lang).map((guide) => <article className="card" key={guide.id}>
-        <h2><a href={guideUrl(lang, guide)}>{guide.title} <span aria-hidden="true">↗</span></a></h2><p>{guide.summary}</p>
-      </article>)}</div>;
-    case 'contact':
-      return <div className="detail-layout contact-detail">
-        <div className="reading">
-          <p className="eyebrow"><i /> {t.contactEyebrow}</p>
-          <h2>{t.contactTitle}</h2>
-          <p>{t.contactCopy}</p>
+    case 'contact': {
+      const c = getDictionary(lang).contactInfo;
+      return <div className="contact-page">
+        <div className="contact-info">
+          <h2>{c.title}</h2>
+          <ContactList lang={lang} />
+          <ContactButtons lang={lang} />
+          <OfficeMap lang={lang} />
         </div>
-        <Brief t={getDictionary(lang).brief} services={services(lang).map((service) => service.title)} />
-        <img className="editorial-image contact-planning-image" src="/images/project-planning.webp" width="960" height="720" alt="" loading="lazy" decoding="async" />
-      </div>;
-    case 'work':
-      return <div className="reading"><h2>{t.workTitle}</h2><p>{t.workCopy}</p><a className="button primary" href={link('/services/')}>{t.workButton} ↗</a></div>;
-    case 'about': {
-      const home = getDictionary(lang).home;
-      return <div className="detail-layout">
-        <div className="reading">
-          {t.about.map(([heading, copy]) => <div key={heading}><h2>{heading}</h2><p>{copy}</p></div>)}
-          <StartProject lang={lang} />
-        </div>
-        <figure className="editorial-figure">
-          <img className="editorial-image" src="/images/bangladesh-collaboration.webp" width="960" height="720" alt={home.dhakaAlt} loading="lazy" decoding="async" />
-          <figcaption>{home.dhakaCaption}</figcaption>
-        </figure>
+        <Quote lang={lang} />
       </div>;
     }
+    case 'work':
+      return <div className="reading"><h2>{t.workTitle}</h2><p>{t.workCopy}</p><a className="button primary" href={link('/services/')}>{t.workButton} ↗</a></div>;
   }
 }
 
@@ -137,20 +129,9 @@ export function PageHero({ lang, section, id, title, summary, children }) {
 
 export default function SitePage({ lang, section, id }) {
   const page = getPage(lang, section, id);
-  const t = getDictionary(lang).page;
   return <>
     <PageHero lang={lang} section={section} id={id} title={page.title} summary={page.summary} />
     <section className="section panel"><div className="wrap">
-      {page.detail && page.section === 'services' && <div className="detail-layout">
-        <div className="reading"><p className="eyebrow"><i /> {t.capabilities}</p><h2>{t.whatWeScope}</h2>
-          <ul className="scope-list">{page.items.map((item) => <li key={item}>{item}</li>)}</ul>
-        </div>
-        <aside className="card detail-cta"><h2>{t.ctaTitle}</h2><p>{t.ctaCopy}</p><StartProject lang={lang} /></aside>
-      </div>}
-      {page.detail && page.section === 'insights' && <article className="reading article-body">
-        {page.sections.map(([heading, body]) => <section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}
-        <StartProject lang={lang} />
-      </article>}
       {!page.detail && <Directory lang={lang} page={page} />}
     </div></section>
   </>;

@@ -1,17 +1,21 @@
-import { guides, guideUrl, industries, industryUrl, services, serviceUrl, siteUrl } from '@/lib/content';
+import { industries, industryUrl, liveServices, serviceUrl, siteUrl } from '@/lib/content';
+import { getEntries } from '@/lib/articles';
+import { ArticleCards } from '@/app/articles';
 import { getDictionary } from '@/lib/dictionary';
 import { alternates, digits, localize } from '@/lib/i18n';
 import ClientLogos from '@/app/client-logos';
 import HeroHeadline from '@/app/hero-headline';
 import IndustryIcon from '@/app/industry-icon';
 import JsonLd, { organizationData } from '@/app/json-ld';
+import { feedTypes } from '@/app/site-page';
 import Technologies from '@/app/technologies';
+import Testimonials from '@/app/testimonials';
 import '@/app/industry-directory.css';
 import '@/app/approach.css';
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  return siteUrl ? { alternates: alternates(lang, '/') } : {};
+  return siteUrl ? { alternates: { ...alternates(lang, '/'), types: feedTypes(lang) } } : {};
 }
 
 export default async function Home({ params }) {
@@ -31,7 +35,7 @@ export default async function Home({ params }) {
         <h2>{h.servicesTitle[0]}<br /> {h.servicesTitle[1]}</h2>
         <div className="services-layout">
           <div className="accordion service-accordion">
-            {services(lang).map((service, index) => <details name="home-services" key={service.id} open={index === 0}>
+            {liveServices(lang).map((service, index) => <details name="home-services" key={service.id} open={index === 0}>
               <summary><span className="count" aria-hidden="true">{digits(lang, '0' + (index + 1))}</span><strong>{service.title}</strong><span className="plus" aria-hidden="true" /></summary>
               <div className="answer">
                 <p>{service.summary}</p>
@@ -97,6 +101,7 @@ export default async function Home({ params }) {
         <figcaption>{h.dhakaCaption}</figcaption>
       </figure>
     </div></section>
+    <Testimonials lang={lang} />
     <section className="section panel"><div className="wrap two-columns">
       <div><p className="eyebrow"><i /> {h.faqEyebrow}</p><h2>{h.faqTitle}</h2></div>
       <div className="accordion">{h.questions.map(([question, answer]) => <details key={question}><summary><strong>{question}</strong><span className="plus" aria-hidden="true" /></summary><div className="answer"><p>{answer}</p></div></details>)}</div>
@@ -109,7 +114,7 @@ export default async function Home({ params }) {
     }} />}
     <section className="section panel insights"><div className="wrap">
       <p className="eyebrow"><i /> {h.insightsEyebrow}</p><h2>{h.insightsTitle}</h2>
-      <div className="cards guide-cards">{guides(lang).map((guide) => <article className="card" key={guide.id}><h3><a href={guideUrl(lang, guide)}>{guide.title} <span aria-hidden="true">↗</span></a></h3><p>{guide.summary}</p></article>)}</div>
+      <ArticleCards lang={lang} entries={getEntries('insights', lang).slice(0, 3)} heading="h3" />
       <a className="text-link" href={link('/insights/')}>{h.allInsights} <span aria-hidden="true">↗</span></a>
     </div></section>
     <section className="section cta"><div className="wrap two-columns"><h2>{h.ctaTitle[0]}<br /> {h.ctaTitle[1]}</h2><a className="button primary" href={link('/contact/')}>{h.ctaButton} <span aria-hidden="true">↗</span></a></div></section>

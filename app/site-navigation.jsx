@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { localize } from '@/lib/i18n';
 
-const filterKeys = [['All', 'grid'], ['Design', 'design'], ['Development', 'code']];
+const filterKeys = [['All', 'grid'], ['Software', 'code'], ['Infrastructure', 'server']];
 
 const icons = {
   grid: 'M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm12 0h6v6h-6z',
@@ -13,6 +13,13 @@ const icons = {
   mobile: 'M7 2h10v20H7zm3 17h4',
   ai: 'm12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z',
   team: 'M3 20v-2a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v2M16 6a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+  cart: 'M3 4h2l2.4 11h11L21 8H6.2M9 20h.01M18 20h.01',
+  erp: 'M4 4h16v6H4zm0 10h7v6H4zm11 0h5v6h-5zM8 7h.01',
+  support: 'M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H4zm13 0h3v5h-3zm3 5a3 3 0 0 1-3 3h-3',
+  server: 'M4 4h16v6H4zm0 10h16v6H4zM8 7h.01M8 17h.01',
+  datacenter: 'M3 21V8l9-5 9 5v13M7 21v-9h10v9M7 15h10M7 18h10',
+  network: 'M12 3v6m0 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-7 12h14M5 21v-4m14 4v-4m-7 4v-6',
+  cctv: 'M3 7l13-3 2 6-13 3zm2 6 2 6H3m13-9 4 2v4l-4-2',
 };
 
 function MenuIcon({ name }) {
