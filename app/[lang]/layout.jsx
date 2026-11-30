@@ -2,7 +2,7 @@ import '@/app/flexotech.css';
 import '@/app/site-visuals.css';
 import '@/app/contact-widget.css';
 import { notFound } from 'next/navigation';
-import { Noto_Sans_Bengali } from 'next/font/google';
+import { Hind_Siliguri, Inter } from 'next/font/google';
 import { industries, industryUrl, roles, services, serviceUrl, siteUrl } from '@/lib/content';
 import { getDictionary } from '@/lib/dictionary';
 import { alternates, hasLocale, htmlLang, localize, locales, ogLocale } from '@/lib/i18n';
@@ -13,8 +13,11 @@ import SiteHeader from '@/app/site-header';
 import LanguageSwitch from '@/app/language-switch';
 import BrandMark from '@/app/brand-mark';
 
+// Fonts are downloaded at build time and served from our own domain, so visitors
+// get them without installing anything and no request goes to Google.
 // Bangla glyphs load only on pages that contain Bangla text (unicode-range).
-const bengali = Noto_Sans_Bengali({ subsets: ['bengali'], weight: ['400', '600', '700'], display: 'swap', variable: '--font-bengali' });
+const latin = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-latin' });
+const bengali = Hind_Siliguri({ subsets: ['bengali'], weight: ['400', '500', '600', '700'], display: 'swap', variable: '--font-bengali' });
 
 export const dynamicParams = false;
 
@@ -60,7 +63,7 @@ export default async function Layout({ children, params }) {
   const link = (path) => localize(lang, path);
   const switcher = <LanguageSwitch lang={lang} label={t.language.switchLabel}>{t.language.switchTo}</LanguageSwitch>;
 
-  return <html lang={htmlLang[lang]} className={bengali.variable} style={themeVariables}><body id="top">
+  return <html lang={htmlLang[lang]} className={`${latin.variable} ${bengali.variable}`} style={themeVariables}><body id="top">
     <a className="skip" href="#main">{t.skip}</a>
     <SiteHeader>
       <Brand lang={lang} label={t.brand.home} />
