@@ -1,11 +1,9 @@
-import SitePage, { pageMetadata } from '@/app/site-page';
+import InsightsList, { listMetadata } from '@/app/insights-list';
 
 export async function generateMetadata({ params }) {
-  const { lang } = await params;
-  return pageMetadata(lang, 'insights');
+  return listMetadata((await params).lang);
 }
 
 export default async function Page({ params }) {
-  const { lang } = await params;
-  return <SitePage lang={lang} section="insights" />;
+  return <InsightsList lang={(await params).lang} />;
 }

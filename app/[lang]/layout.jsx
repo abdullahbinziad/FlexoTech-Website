@@ -11,6 +11,7 @@ import SiteNavigation from '@/app/site-navigation';
 import ProjectContact from '@/app/project-contact';
 import SiteHeader from '@/app/site-header';
 import LanguageSwitch from '@/app/language-switch';
+import { feedTypes, ogImage } from '@/app/site-page';
 
 // Bangla glyphs load only on pages that contain Bangla text (unicode-range).
 const bengali = Noto_Sans_Bengali({ subsets: ['bengali'], weight: ['400', '600', '700'], display: 'swap', variable: '--font-bengali' });
@@ -39,9 +40,11 @@ export async function generateMetadata({ params }) {
       type: 'website',
       locale: ogLocale[lang],
       alternateLocale: locales.filter((other) => other !== lang).map((other) => ogLocale[other]),
+      images: [ogImage(lang)],
     },
+    twitter: { card: 'summary_large_image', images: [ogImage(lang).url] },
     icons: { icon: { url: '/icon.svg', type: 'image/svg+xml' } },
-    ...(siteUrl ? { alternates: alternates(lang, '/') } : {}),
+    ...(siteUrl ? { alternates: { ...alternates(lang, '/'), types: feedTypes(lang) } } : {}),
   };
 }
 
