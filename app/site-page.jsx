@@ -7,8 +7,8 @@ const pages = {
   services: ['Our Services', 'Explore product design, web and mobile development, AI, and software delivery.'],
   industries: ['Industries', 'Explore the kinds of workflows software can support across different sectors.'],
   hire: ['Hire Developers', 'Identify the engineering roles your project needs. Availability is confirmed during scoping.'],
-  work: ['Case Studies', 'A space for Flexo IT Solutions projects that can be shared with client approval.'],
-  about: ['About Flexo IT Solutions', 'A Bangladesh-focused IT company for businesses here and teams around the world.'],
+  work: ['Case Studies', 'A space for Belful Technologies projects that can be shared with client approval.'],
+  about: ['About Belful Technologies', 'A Bangladesh-focused IT company for businesses here and teams around the world.'],
   insights: ['Insights', 'Practical guides for planning and delivering a digital project.'],
   contact: ['Discuss Your Project', 'Put your goals, requirements, and timeline into a short project brief.'],
 };
@@ -45,7 +45,7 @@ export function pageSeo(title, summary, url) {
   return {
     title,
     description: summary,
-    openGraph: { title, description: summary, siteName: 'Flexo IT Solutions', ...(siteUrl ? { url } : {}) },
+    openGraph: { title, description: summary, siteName: 'Belful Technologies', ...(siteUrl ? { url } : {}) },
     ...(siteUrl ? { alternates: { canonical: url } } : {}),
   };
 }
@@ -101,12 +101,12 @@ function Directory({ page }) {
         <img className="editorial-image contact-planning-image" src="/images/project-planning.webp" width="960" height="720" alt="" loading="lazy" decoding="async" />
       </div>;
     case 'work':
-      return <div className="reading"><h2>Project stories</h2><p>We’ll share approved case studies here as they become available. For now, explore the work Flexo IT Solutions is set up to discuss.</p><a className="button primary" href="/services/">Explore Our Services ↗</a></div>;
+      return <div className="reading"><h2>Project stories</h2><p>We’ll share approved case studies here as they become available. For now, explore the work Belful Technologies is set up to discuss.</p><a className="button primary" href="/services/">Explore Our Services ↗</a></div>;
     case 'about':
       return <div className="detail-layout">
         <div className="reading">
           <h2>Built around your business</h2>
-          <p>Flexo IT Solutions is the IT solutions arm of Belful Technologies, part of Belful Group. We are building an IT practice for organizations that want a well-scoped product and a clear delivery process. We start with who will use the software, how they work today, and what should improve.</p>
+          <p>Belful Technologies, a Belful Group company, is building an IT practice for organizations that want a well-scoped product and a clear delivery process. We start with who will use the software, how they work today, and what should improve.</p>
           <h2>Local context, international collaboration</h2>
           <p>Our primary focus is Bangladesh. For projects across borders, we scope language, time zones, reviews, and handover early so everyone knows how the work will move forward.</p>
           <StartProject />
