@@ -1,8 +1,8 @@
 .technologies {
-  --tech-ink: #171717;
-  --tech-paper: #fff;
-  --tech-border: #dedede;
-  --tech-tint: #f6f6f6;
+  --tech-ink: var(--ink);
+  --tech-paper: var(--surface);
+  --tech-border: var(--line);
+  --tech-tint: var(--canvas);
   padding-block: clamp(46px, 7vw, 94px);
   border-block: 1px solid var(--tech-border);
   background: var(--tech-paper);
@@ -15,7 +15,7 @@
   margin: 0 0 14px;
   padding: 4px 12px;
   border: 1px solid var(--tech-border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 13px;
   font-weight: 700;
 }
@@ -53,7 +53,7 @@
   place-items: center;
   padding: 6px 17px;
   border: 1px solid var(--tech-border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 14px;
   font-weight: 600;
 }
@@ -87,7 +87,7 @@
   min-height: 108px;
   padding: 12px 6px;
   border: 1px solid var(--tech-border);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: var(--tech-tint);
   font-size: 14px;
   font-weight: 600;

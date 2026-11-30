@@ -11,6 +11,7 @@ import SiteNavigation from '@/app/site-navigation';
 import ProjectContact from '@/app/project-contact';
 import SiteHeader from '@/app/site-header';
 import LanguageSwitch from '@/app/language-switch';
+import BrandMark from '@/app/brand-mark';
 
 // Bangla glyphs load only on pages that contain Bangla text (unicode-range).
 const bengali = Noto_Sans_Bengali({ subsets: ['bengali'], weight: ['400', '600', '700'], display: 'swap', variable: '--font-bengali' });
@@ -47,7 +48,7 @@ export async function generateMetadata({ params }) {
 
 function Brand({ lang, label }) {
   return <a className="brand" href={localize(lang, '/')} aria-label={label}>
-    <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="19" /><path d="M13 29l6-16h13m-16 8h11M8 26l6-16m14 23 6-16" /></svg>
+    <BrandMark />
     Belful Technologies
   </a>;
 }
