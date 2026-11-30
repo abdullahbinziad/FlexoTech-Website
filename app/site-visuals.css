@@ -1,0 +1,25 @@
+.editorial-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--tint);
+}
+
+.editorial-figure { margin: 0; }
+
+.editorial-figure figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.about-band .intro { margin-top: 16px; }
+
+@media (min-width: 721px) {
+  .contact-detail { row-gap: 12px; }
+  .contact-detail .brief { grid-area: 1 / 2 / 3 / 3; }
+  .contact-planning-image { grid-area: 2 / 1 / 3 / 2; }
+}

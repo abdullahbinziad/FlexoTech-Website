@@ -1,0 +1,125 @@
+.project-contact {
+  --contact-bottom: max(16px, env(safe-area-inset-bottom));
+  --contact-trigger-height: 44px;
+}
+
+.project-contact-trigger,
+.project-contact-popover {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(12px);
+  color: var(--ink);
+  box-shadow: 0 4px 14px var(--shadow);
+}
+
+.project-contact-trigger {
+  position: fixed;
+  z-index: 4;
+  left: 50%;
+  bottom: var(--contact-bottom);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--contact-trigger-height);
+  max-width: calc(100% - 24px);
+  padding: 5px 13px 5px 6px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.project-contact-trigger:hover {
+  border-color: var(--accent);
+}
+
+.project-contact-label {
+  display: grid;
+  align-items: center;
+  perspective: 200px;
+  white-space: nowrap;
+}
+
+.project-contact-label > span {
+  grid-area: 1 / 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-contact-label > span:not(:first-child) { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-contact-label > span {
+    /* Advance the first cycle so visitors see the second label quickly. */
+    --label-delay: -1.6s;
+    animation:
+      project-contact-flip 6s linear var(--label-delay) infinite,
+      project-contact-swap 6s step-end var(--label-delay) infinite;
+  }
+
+  .project-contact-label > span:nth-child(2) { --label-delay: -5.6s; }
+  .project-contact-label > span:nth-child(3) { --label-delay: -3.6s; }
+
+  /* The 25 ms exit and entrance meet at a discrete swap, with no fade to blank. */
+  @keyframes project-contact-flip {
+    0%, 100% { transform: rotateX(35deg); }
+    0.416667%, 32.916667% { transform: rotateX(0); }
+    33.333333% { transform: rotateX(-35deg); }
+  }
+
+  @keyframes project-contact-swap {
+    0% { opacity: 1; }
+    33.333333%, 100% { opacity: 0; }
+  }
+}
+
+.project-contact-avatar {
+  display: grid;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--tint);
+  color: var(--accent);
+}
+
+.project-contact-chevron {
+  flex: 0 0 7px;
+  height: 7px;
+  margin: 4px 1px 0 3px;
+  border-top: 1.5px solid currentColor;
+  border-left: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.project-contact:has(:popover-open) .project-contact-chevron { transform: rotate(225deg); margin-top: -3px; }
+
+.project-contact-popover {
+  position: fixed;
+  inset: auto 0 calc(var(--contact-bottom) + var(--contact-trigger-height) + 8px);
+  width: min(230px, calc(100% - 24px));
+  max-height: calc(100dvh - var(--contact-bottom) - var(--contact-trigger-height) - 24px);
+  margin: 0 auto;
+  overflow: auto;
+  padding: 4px;
+  border-radius: 13px;
+}
+
+.project-contact-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+a.project-contact-option:hover { background: var(--tint); }
+.project-contact-option small { margin-left: auto; color: var(--muted); }
+.project-contact-icon { display: grid; place-items: center; color: var(--accent); }
+.project-contact-icon svg { width: 17px; height: 17px; }
+.project-contact-arrow { margin-left: auto; color: var(--accent); }
+
+body:has(.project-contact) .footer { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }

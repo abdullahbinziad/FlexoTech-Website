@@ -1,0 +1,20 @@
+.travel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.travel-solutions, .travel-options { margin-bottom: 0; }
+.travel-solutions h3, .travel-options h3 { font-size: clamp(20px, 2vw, 26px); margin-bottom: 12px; }
+.travel-solutions ul { margin: 18px 0 0; }
+.travel-cta-copy { margin: 14px 0 0; }
+
+@media (min-width: 721px) {
+  .travel-solutions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1121px) {
+  .travel-solutions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .travel-solutions .card { padding: 24px; }
+}

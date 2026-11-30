@@ -1,0 +1,123 @@
+.technologies {
+  --tech-ink: #171717;
+  --tech-paper: #fff;
+  --tech-border: #dedede;
+  --tech-tint: #f6f6f6;
+  padding-block: clamp(46px, 7vw, 94px);
+  border-block: 1px solid var(--tech-border);
+  background: var(--tech-paper);
+  color: var(--tech-ink);
+  text-align: center;
+}
+
+.technologies-tag {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 4px 12px;
+  border: 1px solid var(--tech-border);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.technologies h2 {
+  margin-bottom: 24px;
+  font-size: clamp(32px, 5vw, 62px);
+}
+
+.technology-categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+}
+
+.technology-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.technology-category { cursor: pointer; }
+.technology-category span {
+  display: grid;
+  min-height: 44px;
+  place-items: center;
+  padding: 6px 17px;
+  border: 1px solid var(--tech-border);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.technology-category:hover span { background: var(--tech-tint); }
+.technology-category input:checked + span {
+  border-color: var(--tech-ink);
+  background: var(--tech-ink);
+  color: var(--tech-paper);
+}
+
+.technology-category input:focus-visible + span {
+  outline: 2px solid var(--tech-ink);
+  outline-offset: 3px;
+}
+
+.technology-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.technology-card {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  min-height: 108px;
+  padding: 12px 6px;
+  border: 1px solid var(--tech-border);
+  border-radius: 12px;
+  background: var(--tech-tint);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.technology-card img {
+  display: block;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  filter: grayscale(1);
+}
+
+.technology-card:hover { border-color: var(--tech-ink); }
+.technology-card:hover img { filter: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .technology-card img { transition: filter 150ms ease; }
+}
+
+@media (max-width: 800px) {
+  .technology-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 540px) {
+  .technology-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .technology-category span { padding-inline: 12px; }
+}
+
+@media (max-width: 350px) {
+  .technology-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

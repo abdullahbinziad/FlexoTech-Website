@@ -1,0 +1,86 @@
+.client-logos {
+  padding-block: clamp(32px, 5vw, 62px);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.client-logos-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-bottom: 22px;
+}
+
+.client-logos-heading .eyebrow { margin-bottom: 8px; }
+.client-logos-heading h2 { margin-bottom: 0; font-size: clamp(27px, 4vw, 43px); }
+.client-logos-note { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+
+.client-motion-control {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.client-motion { accent-color: var(--accent); }
+.client-logo-rows { display: grid; gap: 10px; }
+.client-logo-window { min-width: 0; }
+.client-logo-track { display: flex; }
+.client-logo-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.client-logo-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: clamp(63px, 8vw, 85px);
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--canvas);
+  color: var(--muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.client-logo-tile img { width: min(100%, 152px); height: 40px; object-fit: contain; }
+.client-logo-tile svg { width: 23px; height: 23px; color: var(--accent); }
+.client-logo-copy { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .client-logo-marquee .client-logo-window {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  }
+
+  .client-logo-marquee .client-logo-track {
+    width: max-content;
+    animation: client-logo-scroll 32s linear infinite;
+  }
+
+  .client-logo-marquee .client-logo-track-reverse { animation-direction: reverse; }
+  .client-logo-marquee .client-logo-group { flex: none; flex-wrap: nowrap; padding-right: 10px; }
+  .client-logo-marquee .client-logo-tile { width: clamp(150px, 18vw, 210px); }
+  .client-logo-marquee .client-logo-copy { display: flex; }
+  .client-logos:has(.client-motion:checked) .client-logo-track,
+  .client-logo-marquee:hover .client-logo-track { animation-play-state: paused; }
+
+  @keyframes client-logo-scroll {
+    to { transform: translateX(-50%); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-motion-control, .client-logo-group > [aria-hidden="true"] { display: none; }
+}
