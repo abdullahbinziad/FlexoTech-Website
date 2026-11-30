@@ -12,13 +12,13 @@ export default function Brief() {
     const formData = new FormData(event.currentTarget);
     const brief = Array.from(formData, ([label, value]) => label + ': ' + value).join('\n\n');
     if (email) {
-      window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('FlexoTech project brief') + '&body=' + encodeURIComponent(brief);
+      window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Flexo IT Solutions project brief') + '&body=' + encodeURIComponent(brief);
       return;
     }
     const url = URL.createObjectURL(new Blob([brief], { type: 'text/plain;charset=utf-8' }));
     const download = document.createElement('a');
     download.href = url;
-    download.download = 'flexotech-project-brief.txt';
+    download.download = 'flexo-it-solutions-project-brief.txt';
     download.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }

@@ -9,9 +9,9 @@ export function GET() {
   }
 
   const content = [
-    '# FlexoTech',
+    '# Flexo IT Solutions',
     '',
-    '> FlexoTech is a Bangladesh-focused software design and development company serving local and international teams.',
+    '> Flexo IT Solutions is a Bangladesh-focused IT solutions and software development company, a Belful Technologies company (part of Belful Group).',
     '',
     '## Services',
     '',
@@ -27,7 +27,7 @@ export function GET() {
     '',
     '## Company',
     '',
-    link('About FlexoTech', '/about/', 'Company focus and approach.'),
+    link('About Flexo IT Solutions', '/about/', 'Company focus and approach.'),
     link('Discuss your project', '/contact/', 'Prepare a brief for a software project.'),
   ].join('\n');
 

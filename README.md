@@ -1,4 +1,6 @@
-# FlexoTech
+# Flexo IT Solutions
+
+Website for Flexo IT Solutions, a Belful Technologies company (part of Belful Group).
 
 The first release is a static Next.js site. Services, industry directory entries, hiring roles, and articles are maintained in `lib/content.js`. Each industry page has its own `app/industries/<slug>/page.jsx` file with its layout, copy, and SEO metadata.
 
