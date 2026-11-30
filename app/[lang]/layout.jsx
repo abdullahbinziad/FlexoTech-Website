@@ -11,6 +11,7 @@ import SiteNavigation from '@/app/site-navigation';
 import ProjectContact from '@/app/project-contact';
 import SiteHeader from '@/app/site-header';
 import LanguageSwitch from '@/app/language-switch';
+import { feedTypes, ogImage } from '@/app/site-page';
 import BrandMark from '@/app/brand-mark';
 
 // Fonts are downloaded at build time and served from our own domain, so visitors
@@ -43,9 +44,11 @@ export async function generateMetadata({ params }) {
       type: 'website',
       locale: ogLocale[lang],
       alternateLocale: locales.filter((other) => other !== lang).map((other) => ogLocale[other]),
+      images: [ogImage(lang)],
     },
+    twitter: { card: 'summary_large_image', images: [ogImage(lang).url] },
     icons: { icon: { url: '/icon.svg', type: 'image/svg+xml' } },
-    ...(siteUrl ? { alternates: alternates(lang, '/') } : {}),
+    ...(siteUrl ? { alternates: { ...alternates(lang, '/'), types: feedTypes(lang) } } : {}),
   };
 }
 
