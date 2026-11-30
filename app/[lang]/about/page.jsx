@@ -1,4 +1,5 @@
-import SitePage, { pageMetadata } from '@/app/site-page';
+import AboutPage from '@/app/about-page';
+import { pageMetadata } from '@/app/site-page';
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
@@ -7,5 +8,5 @@ export async function generateMetadata({ params }) {
 
 export default async function Page({ params }) {
   const { lang } = await params;
-  return <SitePage lang={lang} section="about" />;
+  return <AboutPage lang={lang} />;
 }

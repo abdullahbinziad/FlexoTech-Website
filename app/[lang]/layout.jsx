@@ -1,6 +1,7 @@
 import '@/app/flexotech.css';
 import '@/app/site-visuals.css';
 import '@/app/contact-widget.css';
+import '@/app/trust.css';
 import { notFound } from 'next/navigation';
 import { Hind_Siliguri, Inter } from 'next/font/google';
 import { industries, industryUrl, roles, services, serviceUrl, siteUrl } from '@/lib/content';
@@ -13,6 +14,7 @@ import SiteHeader from '@/app/site-header';
 import LanguageSwitch from '@/app/language-switch';
 import { feedTypes, ogImage } from '@/app/site-page';
 import BrandMark from '@/app/brand-mark';
+import { ContactList } from '@/app/contact-details';
 
 // Fonts are downloaded at build time and served from our own domain, so visitors
 // get them without installing anything and no request goes to Google.
@@ -71,7 +73,13 @@ export default async function Layout({ children, params }) {
     <SiteHeader>
       <Brand lang={lang} label={t.brand.home} />
       <SiteNavigation lang={lang} t={t.nav} roles={roles(lang)}
-        services={services(lang).map((service) => ({ ...service, href: serviceUrl(lang, service) }))}
+        services={services(lang).map((service) => ({
+          title: service.title,
+          summary: (service.status === 'soon' ? t.servicePage.comingSoon + ' · ' : '') + service.items.slice(0, 3).join(' · '),
+          icon: service.icon,
+          category: service.category,
+          href: serviceUrl(lang, service),
+        }))}
         industries={industries(lang).map((industry) => ({ ...industry, href: industryUrl(lang, industry) }))}>
         {switcher}
       </SiteNavigation>
@@ -80,7 +88,9 @@ export default async function Layout({ children, params }) {
     <main id="main">{children}</main>
     <footer className="footer">
       <div className="wrap footer-grid">
-        <div><Brand lang={lang} label={t.brand.home} /><p>{t.footer.tagline[0]}<br />{t.footer.tagline[1]}</p></div>
+        <div><Brand lang={lang} label={t.brand.home} /><p>{t.footer.tagline[0]}<br />{t.footer.tagline[1]}</p>
+          <h2>{t.footer.contact}</h2><ContactList lang={lang} compact />
+        </div>
         <div><h2>{t.footer.services}</h2>{services(lang).map((service) => <a key={service.id} href={serviceUrl(lang, service)}>{service.title}</a>)}</div>
         <div><h2>{t.footer.explore}</h2>{t.footer.links.map(([label, path]) => <a key={path} href={link(path)}>{label}</a>)}</div>
         <div><h2>{t.footer.company}</h2>{t.footer.companyLinks.map(([label, path]) => <a key={path} href={link(path)}>{label}</a>)}</div>

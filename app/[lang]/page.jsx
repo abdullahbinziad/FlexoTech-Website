@@ -1,4 +1,4 @@
-import { industries, industryUrl, services, serviceUrl, siteUrl } from '@/lib/content';
+import { industries, industryUrl, liveServices, serviceUrl, siteUrl } from '@/lib/content';
 import { getEntries } from '@/lib/articles';
 import { ArticleCards } from '@/app/articles';
 import { getDictionary } from '@/lib/dictionary';
@@ -9,6 +9,7 @@ import IndustryIcon from '@/app/industry-icon';
 import JsonLd, { organizationData } from '@/app/json-ld';
 import { feedTypes } from '@/app/site-page';
 import Technologies from '@/app/technologies';
+import Testimonials from '@/app/testimonials';
 import '@/app/industry-directory.css';
 import '@/app/approach.css';
 
@@ -34,7 +35,7 @@ export default async function Home({ params }) {
         <h2>{h.servicesTitle[0]}<br /> {h.servicesTitle[1]}</h2>
         <div className="services-layout">
           <div className="accordion service-accordion">
-            {services(lang).map((service, index) => <details name="home-services" key={service.id} open={index === 0}>
+            {liveServices(lang).map((service, index) => <details name="home-services" key={service.id} open={index === 0}>
               <summary><span className="count" aria-hidden="true">{digits(lang, '0' + (index + 1))}</span><strong>{service.title}</strong><span className="plus" aria-hidden="true" /></summary>
               <div className="answer">
                 <p>{service.summary}</p>
@@ -100,6 +101,7 @@ export default async function Home({ params }) {
         <figcaption>{h.dhakaCaption}</figcaption>
       </figure>
     </div></section>
+    <Testimonials lang={lang} />
     <section className="section panel"><div className="wrap two-columns">
       <div><p className="eyebrow"><i /> {h.faqEyebrow}</p><h2>{h.faqTitle}</h2></div>
       <div className="accordion">{h.questions.map(([question, answer]) => <details key={question}><summary><strong>{question}</strong><span className="plus" aria-hidden="true" /></summary><div className="answer"><p>{answer}</p></div></details>)}</div>

@@ -3,7 +3,7 @@ title: "বিজনেস ওয়েবসাইট বানানোর আ
 description: "নতুন বিজনেস ওয়েবসাইটের পরিকল্পনা করছেন এমন টিমের জন্য একটি ছোট চেকলিস্ট।"
 date: 2026-11-30
 category: website-development
-services: [web-design-development]
+services: [website-development]
 ---
 
 ## সবচেয়ে গুরুত্বপূর্ণ কাজটি ঠিক করুন

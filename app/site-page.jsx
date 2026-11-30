@@ -1,12 +1,11 @@
 import { notFound } from 'next/navigation';
-import { industries, industryUrl, roles, services, serviceUrl, siteUrl } from '@/lib/content';
-import { entriesFor } from '@/lib/articles';
+import { industries, industryUrl, roles, services, siteUrl } from '@/lib/content';
 import { getDictionary } from '@/lib/dictionary';
 import { alternates, localize, ogLocale } from '@/lib/i18n';
-import Brief from './brief';
+import { ContactButtons, ContactList, OfficeMap } from './contact-details';
 import JsonLd from './json-ld';
 import ServiceGrid from './service-grid';
-import { ArticleCards } from './articles';
+import Quote from './quote';
 
 const detailPages = {
   services: (lang) => services(lang),
@@ -92,56 +91,21 @@ function Directory({ lang, page }) {
       return <><div className="cards">{roles(lang).map(({ id, title, jobs }) => <article className="card" id={id} key={id}>
         <h2>{title}</h2><ul>{jobs.map((job) => <li key={job}>{job}</li>)}</ul>
       </article>)}</div><StartProject lang={lang} /></>;
-    case 'contact':
-      return <div className="detail-layout contact-detail">
-        <div className="reading">
-          <p className="eyebrow"><i /> {t.contactEyebrow}</p>
-          <h2>{t.contactTitle}</h2>
-          <p>{t.contactCopy}</p>
+    case 'contact': {
+      const c = getDictionary(lang).contactInfo;
+      return <div className="contact-page">
+        <div className="contact-info">
+          <h2>{c.title}</h2>
+          <ContactList lang={lang} />
+          <ContactButtons lang={lang} />
+          <OfficeMap lang={lang} />
         </div>
-        <Brief t={getDictionary(lang).brief} services={services(lang).map((service) => service.title)} />
-        <img className="editorial-image contact-planning-image" src="/images/project-planning.webp" width="960" height="720" alt="" loading="lazy" decoding="async" />
-      </div>;
-    case 'work':
-      return <div className="reading"><h2>{t.workTitle}</h2><p>{t.workCopy}</p><a className="button primary" href={link('/services/')}>{t.workButton} ↗</a></div>;
-    case 'about': {
-      const home = getDictionary(lang).home;
-      return <div className="detail-layout">
-        <div className="reading">
-          {t.about.map(([heading, copy]) => <div key={heading}><h2>{heading}</h2><p>{copy}</p></div>)}
-          <StartProject lang={lang} />
-        </div>
-        <figure className="editorial-figure">
-          <img className="editorial-image" src="/images/bangladesh-collaboration.webp" width="960" height="720" alt={home.dhakaAlt} loading="lazy" decoding="async" />
-          <figcaption>{home.dhakaCaption}</figcaption>
-        </figure>
+        <Quote lang={lang} />
       </div>;
     }
+    case 'work':
+      return <div className="reading"><h2>{t.workTitle}</h2><p>{t.workCopy}</p><a className="button primary" href={link('/services/')}>{t.workButton} ↗</a></div>;
   }
-}
-
-// Service schema plus links to the guides written for this service.
-function ServiceExtras({ lang, service }) {
-  const t = getDictionary(lang);
-  const guides = entriesFor(lang, 'services', service.id, 6);
-  return <>
-    {siteUrl && <JsonLd data={{
-      '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: service.title,
-      description: service.summary,
-      serviceType: service.title,
-      url: new URL(serviceUrl(lang, service), siteUrl).href,
-      inLanguage: lang === 'bn' ? 'bn-BD' : 'en',
-      provider: { '@id': new URL('/', siteUrl).href + '#organization' },
-      areaServed: { '@type': 'Country', name: 'Bangladesh' },
-      hasOfferCatalog: { '@type': 'OfferCatalog', name: service.title, itemListElement: service.items.map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })) },
-    }} />}
-    {guides.length > 0 && <div className="related-block">
-      <h2>{t.blog.serviceArticles}</h2>
-      <ArticleCards lang={lang} entries={guides} heading="h3" />
-    </div>}
-  </>;
 }
 
 export function PageHero({ lang, section, id, title, summary, children }) {
@@ -165,17 +129,9 @@ export function PageHero({ lang, section, id, title, summary, children }) {
 
 export default function SitePage({ lang, section, id }) {
   const page = getPage(lang, section, id);
-  const t = getDictionary(lang).page;
   return <>
     <PageHero lang={lang} section={section} id={id} title={page.title} summary={page.summary} />
     <section className="section panel"><div className="wrap">
-      {page.detail && page.section === 'services' && <div className="detail-layout">
-        <div className="reading"><p className="eyebrow"><i /> {t.capabilities}</p><h2>{t.whatWeScope}</h2>
-          <ul className="scope-list">{page.items.map((item) => <li key={item}>{item}</li>)}</ul>
-        </div>
-        <aside className="card detail-cta"><h2>{t.ctaTitle}</h2><p>{t.ctaCopy}</p><StartProject lang={lang} /></aside>
-      </div>}
-      {page.detail && page.section === 'services' && <ServiceExtras lang={lang} service={page} />}
       {!page.detail && <Directory lang={lang} page={page} />}
     </div></section>
   </>;

@@ -3,7 +3,7 @@ title: "কাস্টম সফটওয়্যারের প্রথম 
 description: "তৈরি ও পরীক্ষা করার মতো সবচেয়ে ছোট ওয়ার্কফ্লোটি নির্ধারণ করুন।"
 date: 2026-11-30
 category: software-development
-services: [product-design-development]
+services: [custom-software-development]
 ---
 
 ## একটি কাজ দিয়ে শুরু করুন

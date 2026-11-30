@@ -3,7 +3,7 @@ title: "What to prepare before commissioning a business website"
 description: "A short checklist for teams planning a new business site."
 date: 2026-11-30
 category: website-development
-services: [web-design-development]
+services: [website-development]
 ---
 
 ## Choose the action that matters

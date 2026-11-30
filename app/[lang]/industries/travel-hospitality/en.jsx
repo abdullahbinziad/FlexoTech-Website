@@ -119,9 +119,9 @@ export default function Content() {
           <aside className="card detail-cta">
             <h3>Related development services</h3>
             <ul>
-              <li><a className="text-link" href="/services/web-design-development/">Web Design &amp; Development</a></li>
+              <li><a className="text-link" href="/services/website-development/">Website Development</a></li>
               <li><a className="text-link" href="/services/mobile-app-development/">Mobile App Development</a></li>
-              <li><a className="text-link" href="/services/product-design-development/">Product Design &amp; Development</a></li>
+              <li><a className="text-link" href="/services/custom-software-development/">Custom Software Development</a></li>
             </ul>
           </aside>
         </div>

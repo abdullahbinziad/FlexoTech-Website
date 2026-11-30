@@ -22,18 +22,18 @@ description: "Typical price ranges, what drives them, and how to plan a budget."
 date: 2026-12-01            # first published (YYYY-MM-DD)
 updated: 2026-12-15         # optional; last real content change
 category: website-development
-services: [web-design-development]     # optional; links the article from these service pages
+services: [website-development]        # optional; links the article or case study from these service pages
 industries: [retail-fmcg]              # optional; used for related articles
 client: "Client name"                  # case studies only, optional
 draft: true                            # optional; hides the entry in both languages
 ---
 ```
 
-Categories are defined in `lib/articles.js`: `website-development`, `software-development`, `mobile-apps`, `ui-ux-design`, `ai-automation`, `ecommerce`, `seo-marketing`, `it-infrastructure`, `business-guides`. Service ids are in `lib/content.js` (`web-design-development`, `mobile-app-development`, `ui-ux-design`, `product-design-development`, `ai-development-services`, `software-development-outsourcing`). Industry ids are the industry page slugs.
+Categories are defined in `lib/articles.js`: `website-development`, `software-development`, `mobile-apps`, `ui-ux-design`, `ai-automation`, `ecommerce`, `seo-marketing`, `it-infrastructure`, `business-guides`. Service ids are in `lib/services.js` (`website-development`, `ecommerce-development`, `custom-software-development`, `mobile-app-development`, `erp-pos-software`, `it-support-maintenance`, `ai-development-services`, and the coming-soon `data-center-services`, `servers-it-equipment`, `networking-isp-setup`, `cctv-security-systems`). Industry ids are the industry page slugs.
 
 ## Body
 
-Standard Markdown with GitHub tables. Start with a short answer paragraph, then `##` sections (don't add another `#` heading; the title is the `<h1>`). Link to related services and articles with site paths (`/services/web-design-development/`, or `/bn/...` in Bangla files).
+Standard Markdown with GitHub tables. Start with a short answer paragraph, then `##` sections (don't add another `#` heading; the title is the `<h1>`). Link to related services and articles with site paths (`/services/website-development/`, or `/bn/...` in Bangla files).
 
 ## What the site does automatically
 

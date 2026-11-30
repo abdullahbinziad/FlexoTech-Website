@@ -3,7 +3,7 @@ title: "How to scope the first version of a custom application"
 description: "Define the smallest workflow worth building and testing."
 date: 2026-11-30
 category: software-development
-services: [product-design-development]
+services: [custom-software-development]
 ---
 
 ## Start with one job
