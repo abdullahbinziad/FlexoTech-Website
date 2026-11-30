@@ -205,3 +205,5 @@ details[open] .plus::after { content: "−"; }
   .brief-row { grid-template-columns: 1fr; gap: 0; }
   .mega-industry-list { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 420px) { .brand { font-size: 19px; gap: 7px; } .brand svg { width: 32px; height: 32px; } }
