@@ -100,6 +100,6 @@ const technologyGroups = [
   ]],
 ];
 
-export default function Technologies() {
-  return <TechnologyTabs technologyGroups={technologyGroups} />;
+export default function Technologies({ t }) {
+  return <TechnologyTabs technologyGroups={technologyGroups} t={t} />;
 }

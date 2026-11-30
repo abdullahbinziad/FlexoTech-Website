@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { email, services } from '../lib/content';
+import { email } from '@/lib/content';
 
-export default function Brief() {
+// Field names stay in English so every brief reads the same for the team.
+export default function Brief({ t, services }) {
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
 
@@ -12,7 +13,7 @@ export default function Brief() {
     const formData = new FormData(event.currentTarget);
     const brief = Array.from(formData, ([label, value]) => label + ': ' + value).join('\n\n');
     if (email) {
-      window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Belful Technologies project brief') + '&body=' + encodeURIComponent(brief);
+      window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(t.subject) + '&body=' + encodeURIComponent(brief);
       return;
     }
     const url = URL.createObjectURL(new Blob([brief], { type: 'text/plain;charset=utf-8' }));
@@ -24,19 +25,19 @@ export default function Brief() {
   }
 
   return <form className="brief" onSubmit={handleSubmit}>
-    <p>{email ? 'Open your email app with a draft you can review and send.' : 'Download your brief to keep or share. Your information stays in your browser.'}</p>
+    <p>{email ? t.intro[0] : t.intro[1]}</p>
     <fieldset disabled={!ready}>
     <div className="brief-row">
-      <label>Full name <input name="Name" autoComplete="name" required maxLength={120} /></label>
-      <label>Work email <input name="Email" type="email" autoComplete="email" required maxLength={254} /></label>
+      <label>{t.name} <input name="Name" autoComplete="name" required maxLength={120} /></label>
+      <label>{t.email} <input name="Email" type="email" autoComplete="email" required maxLength={254} /></label>
     </div>
-    <label>Service <select name="Service" defaultValue="Not sure yet">
-      <option>Not sure yet</option>{services.map((service) => <option key={service.title}>{service.title}</option>)}
+    <label>{t.service} <select name="Service" defaultValue={t.notSure}>
+      <option>{t.notSure}</option>{services.map((title) => <option key={title}>{title}</option>)}
     </select></label>
-    <label>Project goals <textarea name="Project goals" required rows={5} maxLength={1200} /></label>
-    <button className="button primary" type="submit">{email ? 'Open Email Draft' : 'Download Project Brief'} <span aria-hidden="true">↗</span></button>
+    <label>{t.goals} <textarea name="Project goals" required rows={5} maxLength={1200} /></label>
+    <button className="button primary" type="submit">{email ? t.submit[0] : t.submit[1]} <span aria-hidden="true">↗</span></button>
     </fieldset>
-    {email && <p>Or email us at <a className="text-link" href={'mailto:' + email}>{email}</a>.</p>}
-    <noscript>Enable JavaScript to prepare your project brief.</noscript>
+    {email && <p>{t.orEmail} <a className="text-link" href={'mailto:' + email}>{email}</a>.</p>}
+    <noscript>{t.noscript}</noscript>
   </form>;
 }

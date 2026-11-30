@@ -2,7 +2,13 @@
 
 Website for Belful Technologies, a Belful Group company.
 
-The first release is a static Next.js site. Services, industry directory entries, hiring roles, and articles are maintained in `lib/content.js`. Each industry page has its own `app/industries/<slug>/page.jsx` file with its layout, copy, and SEO metadata.
+The site is a Next.js app in English and Bangla, hosted on Vercel.
+
+- English pages are at the root (`/services/`), Bangla pages under `/bn` (`/bn/services/`). Both are built from `app/[lang]/`.
+- Services, industries, hiring roles, and articles are in `lib/content.js`, with an `en` and `bn` version of each entry. Menu, footer, homepage, and other interface text is in `lib/dictionary.js`.
+- Each industry page has `app/[lang]/industries/<slug>/en.jsx` and `bn.jsx` with its layout, copy, and SEO title. Change both files when the page changes.
+- `proxy.js` sends first-time visitors from Bangladesh (Vercel's `x-vercel-ip-country` header) to the Bangla page. The header language switch saves the visitor's choice in a `lang` cookie, which takes priority. Search engine bots are never redirected.
+- Every page has a canonical URL and `hreflang` links (`en`, `bn`, `x-default`), and `sitemap.xml` lists both languages.
 
 ## Local development
 
@@ -14,22 +20,21 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000).
 
 To rebrand the site, edit the palette in `lib/theme.js`. All pages, the logo,
-the favicon, and the browser theme color use this palette. For cPanel, rebuild
-and upload the updated static export.
+the favicon, and the browser theme color use this palette.
 
-## Build for cPanel
+## Deploy on Vercel
 
-1. Copy `.env.example` to `.env.local`. Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin and `NEXT_PUBLIC_CONTACT_EMAIL` to the official inbox.
-2. Run `npm ci` and `npm run build` locally or in CI.
-3. Upload the **contents** of `out/` to the domain's cPanel document root, keeping the directory structure intact. Where Apache permits it, set `ErrorDocument 404 /404.html` in the document root's `.htaccess`.
-4. Check the homepage, a nested industry URL, `/robots.txt`, `/sitemap.xml`, and `/llms.txt` on the final domain. Verify the domain and submit the sitemap in [Google Search Console](https://search.google.com/search-console/) and [Bing Webmaster Tools](https://www.bing.com/webmasters/). If using HTML meta verification, set `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` to the respective tag values before building.
-5. Check that the public host and CDN allow [OAI-SearchBot](https://developers.openai.com/api/docs/bots) to reach the site. The static `robots.txt` allows it and points to the sitemap. The optional `llms.txt` provides a plain-text directory of site content.
+1. In [Vercel](https://vercel.com/new), import this GitHub repository. The Next.js settings are detected automatically.
+2. Under **Settings → Environment Variables**, set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin (for example `https://belful.com`) and `NEXT_PUBLIC_CONTACT_EMAIL` to the official inbox. Optional: `NEXT_PUBLIC_CONTACT_WHATSAPP`, `NEXT_PUBLIC_CALENDLY_URL`, `NEXT_PUBLIC_CEO_PHOTO`, `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`.
+3. Under **Settings → Domains**, add the domain and update its DNS records as Vercel shows.
+4. Check the homepage, `/bn/`, a nested industry URL, `/robots.txt`, `/sitemap.xml`, and `/llms.txt` on the final domain. Verify the domain and submit the sitemap in [Google Search Console](https://search.google.com/search-console/) and [Bing Webmaster Tools](https://www.bing.com/webmasters/).
+5. `robots.txt` allows [OAI-SearchBot](https://developers.openai.com/api/docs/bots) and points to the sitemap. The optional `llms.txt` provides a plain-text directory of site content.
 
 A build without the site URL carries `noindex` metadata for preview. Without an email address, the contact page downloads a project brief. With an email address, it opens an editable email draft for the visitor to send.
 
 The floating project contact button uses the configured WhatsApp number. Set
 `NEXT_PUBLIC_CALENDLY_URL` to the HTTPS booking link and `NEXT_PUBLIC_CEO_PHOTO`
-to a path such as `/ceo.webp` after adding the photo to `public/`. Rebuild
-the static site after changing these settings.
+to a path such as `/ceo.webp` after adding the photo to `public/`. Redeploy
+after changing these settings.
 
-Publish approved service copy and genuine portfolio items. When a CMS and enquiry storage are needed, confirm the host's Node.js Application Manager and MySQL support, then add server-side persistence while keeping public pages pre-rendered where possible.
+Publish approved service copy and genuine portfolio items. When a CMS and enquiry storage are needed, add server-side persistence while keeping public pages pre-rendered.

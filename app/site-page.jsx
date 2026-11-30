@@ -1,132 +1,130 @@
 import { notFound } from 'next/navigation';
-import { guides, guideUrl, industries, industryUrl, roles, services, siteUrl, slug } from '../lib/content';
+import { guides, guideUrl, industries, industryUrl, roles, services, siteUrl } from '@/lib/content';
+import { getDictionary } from '@/lib/dictionary';
+import { alternates, localize, ogLocale } from '@/lib/i18n';
 import Brief from './brief';
+import JsonLd from './json-ld';
 import ServiceGrid from './service-grid';
 
-const pages = {
-  services: ['Our Services', 'Explore product design, web and mobile development, AI, and software delivery.'],
-  industries: ['Industries', 'Explore the kinds of workflows software can support across different sectors.'],
-  hire: ['Hire Developers', 'Identify the engineering roles your project needs. Availability is confirmed during scoping.'],
-  work: ['Case Studies', 'A space for Belful Technologies projects that can be shared with client approval.'],
-  about: ['About Belful Technologies', 'A Bangladesh-focused IT company for businesses here and teams around the world.'],
-  insights: ['Insights', 'Practical guides for planning and delivering a digital project.'],
-  contact: ['Discuss Your Project', 'Put your goals, requirements, and timeline into a short project brief.'],
+const detailPages = {
+  services: (lang) => services(lang),
+  insights: (lang) => guides(lang),
 };
-
-const servicePages = Object.fromEntries(services.map((service) => [slug(service.title), service]));
-const guidePages = Object.fromEntries(guides.map((guide) => [slug(guide.title), guide]));
-const detailPages = { services: servicePages, insights: guidePages };
 
 function pagePath(section, id) {
   return id === undefined ? '/' + section + '/' : '/' + section + '/' + id + '/';
 }
 
 export function detailParams(section) {
-  return Object.keys(detailPages[section]).map((id) => ({ id }));
+  return detailPages[section]('en').map(({ id }) => ({ id }));
 }
 
-function getPage(section, id) {
+function getPage(lang, section, id) {
   if (id === undefined) {
-    const [title, summary] = pages[section];
+    const [title, summary] = getDictionary(lang).pages[section];
     return { section, title, summary };
   }
-  if (Object.hasOwn(detailPages[section], id)) {
-    return { section, detail: true, ...detailPages[section][id] };
-  }
+  const page = detailPages[section](lang).find((entry) => entry.id === id);
+  if (page) return { section, detail: true, ...page };
   notFound();
 }
 
-export function pageMetadata(section, id) {
-  const { title, summary } = getPage(section, id);
-  return pageSeo(title, summary, pagePath(section, id));
+export function pageMetadata(lang, section, id) {
+  const { title, summary } = getPage(lang, section, id);
+  return pageSeo(lang, title, summary, pagePath(section, id));
 }
 
-export function pageSeo(title, summary, url) {
+// Title, description, canonical URL and hreflang links for one page.
+// `path` is the English path; the Bangla URL is derived from it.
+export function pageSeo(lang, title, summary, path) {
+  const url = localize(lang, path);
   return {
     title,
     description: summary,
-    openGraph: { title, description: summary, siteName: 'Belful Technologies', ...(siteUrl ? { url } : {}) },
-    ...(siteUrl ? { alternates: { canonical: url } } : {}),
+    openGraph: { title, description: summary, siteName: 'Belful Technologies', locale: ogLocale[lang], ...(siteUrl ? { url } : {}) },
+    ...(siteUrl ? { alternates: alternates(lang, path) } : {}),
   };
 }
 
-function StartProject() {
-  return <a className="button primary" href="/contact/">Prepare a project brief <span aria-hidden="true">↗</span></a>;
+function StartProject({ lang }) {
+  return <a className="button primary" href={localize(lang, '/contact/')}>{getDictionary(lang).page.startProject} <span aria-hidden="true">↗</span></a>;
 }
 
-function BreadcrumbData({ section, id, title }) {
+function BreadcrumbData({ lang, section, id, title }) {
+  const t = getDictionary(lang);
   const crumbs = [
-    ['Home', '/'],
-    [pages[section][0], pagePath(section)],
+    [t.page.home, '/'],
+    [t.pages[section][0], pagePath(section)],
     [title, pagePath(section, id)],
   ];
-  const data = {
+  return <JsonLd data={{
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: crumbs.map(([name, path], index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name,
-      item: new URL(path, siteUrl).href,
+      item: new URL(localize(lang, path), siteUrl).href,
     })),
-  };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
+  }} />;
 }
 
-function Directory({ page }) {
+function Directory({ lang, page }) {
+  const t = getDictionary(lang).page;
+  const link = (path) => localize(lang, path);
   switch (page.section) {
     case 'services':
-      return <ServiceGrid heading="h2" />;
+      return <ServiceGrid lang={lang} heading="h2" />;
     case 'industries':
-      return <div className="cards">{industries.map(([name, example]) => <article className="card" id={slug(name)} key={name}>
-        <h2><a href={industryUrl(name)}>{name} <span aria-hidden="true">↗</span></a></h2>
-        <p>{example}.</p>
+      return <div className="cards">{industries(lang).map((industry) => <article className="card" id={industry.id} key={industry.id}>
+        <h2><a href={industryUrl(lang, industry)}>{industry.name} <span aria-hidden="true">↗</span></a></h2>
+        <p>{industry.summary}{lang === 'bn' ? '।' : '.'}</p>
       </article>)}</div>;
     case 'hire':
-      return <><div className="cards">{Object.entries(roles).map(([name, jobs]) => <article className="card" id={slug(name)} key={name}>
-        <h2>{name}</h2><ul>{jobs.map((job) => <li key={job}>{job}</li>)}</ul>
-      </article>)}</div><StartProject /></>;
+      return <><div className="cards">{roles(lang).map(({ id, title, jobs }) => <article className="card" id={id} key={id}>
+        <h2>{title}</h2><ul>{jobs.map((job) => <li key={job}>{job}</li>)}</ul>
+      </article>)}</div><StartProject lang={lang} /></>;
     case 'insights':
-      return <div className="cards guide-cards">{guides.map((guide) => <article className="card" key={guide.title}>
-        <h2><a href={guideUrl(guide)}>{guide.title} <span aria-hidden="true">↗</span></a></h2><p>{guide.summary}</p>
+      return <div className="cards guide-cards">{guides(lang).map((guide) => <article className="card" key={guide.id}>
+        <h2><a href={guideUrl(lang, guide)}>{guide.title} <span aria-hidden="true">↗</span></a></h2><p>{guide.summary}</p>
       </article>)}</div>;
     case 'contact':
       return <div className="detail-layout contact-detail">
         <div className="reading">
-          <p className="eyebrow"><i /> Your project</p>
-          <h2>Start with the problem you want to solve.</h2>
-          <p>Describe who will use the product, what they need to do, and any deadlines or systems we should account for.</p>
+          <p className="eyebrow"><i /> {t.contactEyebrow}</p>
+          <h2>{t.contactTitle}</h2>
+          <p>{t.contactCopy}</p>
         </div>
-        <Brief />
+        <Brief t={getDictionary(lang).brief} services={services(lang).map((service) => service.title)} />
         <img className="editorial-image contact-planning-image" src="/images/project-planning.webp" width="960" height="720" alt="" loading="lazy" decoding="async" />
       </div>;
     case 'work':
-      return <div className="reading"><h2>Project stories</h2><p>We’ll share approved case studies here as they become available. For now, explore the work Belful Technologies is set up to discuss.</p><a className="button primary" href="/services/">Explore Our Services ↗</a></div>;
-    case 'about':
+      return <div className="reading"><h2>{t.workTitle}</h2><p>{t.workCopy}</p><a className="button primary" href={link('/services/')}>{t.workButton} ↗</a></div>;
+    case 'about': {
+      const home = getDictionary(lang).home;
       return <div className="detail-layout">
         <div className="reading">
-          <h2>Built around your business</h2>
-          <p>Belful Technologies, a Belful Group company, is building an IT practice for organizations that want a well-scoped product and a clear delivery process. We start with who will use the software, how they work today, and what should improve.</p>
-          <h2>Local context, international collaboration</h2>
-          <p>Our primary focus is Bangladesh. For projects across borders, we scope language, time zones, reviews, and handover early so everyone knows how the work will move forward.</p>
-          <StartProject />
+          {t.about.map(([heading, copy]) => <div key={heading}><h2>{heading}</h2><p>{copy}</p></div>)}
+          <StartProject lang={lang} />
         </div>
         <figure className="editorial-figure">
-          <img className="editorial-image" src="/images/bangladesh-collaboration.webp" width="960" height="720" alt="Illustrative scene of software professionals reviewing a prototype in Dhaka" loading="lazy" decoding="async" />
-          <figcaption>AI-generated illustration of a software workspace in Dhaka.</figcaption>
+          <img className="editorial-image" src="/images/bangladesh-collaboration.webp" width="960" height="720" alt={home.dhakaAlt} loading="lazy" decoding="async" />
+          <figcaption>{home.dhakaCaption}</figcaption>
         </figure>
       </div>;
+    }
   }
 }
 
-export function PageHero({ section, id, title, summary, children }) {
+export function PageHero({ lang, section, id, title, summary, children }) {
+  const t = getDictionary(lang);
   return <>
-    {siteUrl && id && <BreadcrumbData section={section} id={id} title={title} />}
+    {siteUrl && id && <BreadcrumbData lang={lang} section={section} id={id} title={title} />}
     <section className="page-hero tinted"><div className="wrap page-hero-grid">
       <div>
-        <nav className="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a><span aria-hidden="true">/</span>
-          {id && <><a href={pagePath(section)}>{pages[section][0]}</a><span aria-hidden="true">/</span></>}
+        <nav className="breadcrumb" aria-label={t.page.breadcrumb}>
+          <a href={localize(lang, '/')}>{t.page.home}</a><span aria-hidden="true">/</span>
+          {id && <><a href={localize(lang, pagePath(section))}>{t.pages[section][0]}</a><span aria-hidden="true">/</span></>}
           <span aria-current="page">{title}</span>
         </nav>
         <h1>{title}</h1><p>{summary}</p>
@@ -137,22 +135,23 @@ export function PageHero({ section, id, title, summary, children }) {
   </>;
 }
 
-export default function SitePage({ section, id }) {
-  const page = getPage(section, id);
+export default function SitePage({ lang, section, id }) {
+  const page = getPage(lang, section, id);
+  const t = getDictionary(lang).page;
   return <>
-    <PageHero section={section} id={id} title={page.title} summary={page.summary} />
+    <PageHero lang={lang} section={section} id={id} title={page.title} summary={page.summary} />
     <section className="section panel"><div className="wrap">
       {page.detail && page.section === 'services' && <div className="detail-layout">
-        <div className="reading"><p className="eyebrow"><i /> Capabilities</p><h2>What we can scope</h2>
+        <div className="reading"><p className="eyebrow"><i /> {t.capabilities}</p><h2>{t.whatWeScope}</h2>
           <ul className="scope-list">{page.items.map((item) => <li key={item}>{item}</li>)}</ul>
         </div>
-        <aside className="card detail-cta"><h2>Have a project in mind?</h2><p>Tell us what you need and where you want to start.</p><StartProject /></aside>
+        <aside className="card detail-cta"><h2>{t.ctaTitle}</h2><p>{t.ctaCopy}</p><StartProject lang={lang} /></aside>
       </div>}
       {page.detail && page.section === 'insights' && <article className="reading article-body">
         {page.sections.map(([heading, body]) => <section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}
-        <StartProject />
+        <StartProject lang={lang} />
       </article>}
-      {!page.detail && <Directory page={page} />}
+      {!page.detail && <Directory lang={lang} page={page} />}
     </div></section>
   </>;
 }
