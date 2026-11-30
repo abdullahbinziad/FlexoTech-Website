@@ -19,8 +19,13 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-To rebrand the site, edit the palette in `lib/theme.js`. All pages, the logo,
-the favicon, and the browser theme color use this palette.
+The theme system lives in `lib/theme.js`. It holds three ready themes
+(`jasmine`, `teal`, `graphite`) plus shared fonts and corner radii; every value
+becomes a CSS variable (`var(--accent)`, `var(--radius-md)`, ...). Switch the
+whole site by changing `activeTheme` there, or by setting `SITE_THEME` on Vercel.
+All pages, the jasmine logo (`lib/logo.js`), the favicon, and the browser theme
+color follow the active theme. New CSS should use these variables, never raw
+colors or radii.
 
 ## Deploy on Vercel
 

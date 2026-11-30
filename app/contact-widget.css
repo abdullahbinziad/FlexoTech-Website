@@ -24,7 +24,7 @@
   min-height: var(--contact-trigger-height);
   max-width: calc(100% - 24px);
   padding: 5px 13px 5px 6px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 14px;
   font-weight: 600;
 }
@@ -103,7 +103,7 @@
   margin: 0 auto;
   overflow: auto;
   padding: 4px;
-  border-radius: 13px;
+  border-radius: var(--radius-md);
 }
 
 .project-contact-option {
@@ -112,7 +112,7 @@
   gap: 8px;
   min-height: 44px;
   padding: 7px 9px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 14px;
 }
 
