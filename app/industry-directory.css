@@ -35,7 +35,7 @@
   height: 100%;
   padding: clamp(16px, 2vw, 24px);
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   background: var(--surface);
 }
 
@@ -47,7 +47,7 @@
   width: 46px;
   height: 46px;
   border: 1px solid var(--line);
-  border-radius: 13px;
+  border-radius: var(--radius-md);
   background: var(--tint);
   color: var(--accent);
 }

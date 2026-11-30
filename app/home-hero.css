@@ -74,7 +74,7 @@ body:has(> main > .hero) { --hero-header-height: 79px; }
   display: inline-flex;
   padding: 7px 13px;
   border: 1px solid color-mix(in srgb, var(--on-navy) 24%, transparent);
-  border-radius: 99px;
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--navy) 35%, transparent);
 }
 
@@ -89,9 +89,9 @@ body:has(> main > .hero) { --hero-header-height: 79px; }
 .hero-type-stack > span { grid-area: 1 / 1; visibility: hidden; }
 .hero-type-stack > span[data-active="true"] { visibility: visible; }
 
-.hero-type h1 [data-style="accent"] { color: var(--navy-muted); }
+.hero-type h1 [data-style="accent"] { color: var(--highlight); }
 .hero-type h1 [data-style="editorial"] {
-  font-family: Georgia, var(--font-bengali), serif;
+  font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
   letter-spacing: -.075em;
