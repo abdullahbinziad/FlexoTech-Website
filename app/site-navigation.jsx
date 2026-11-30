@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { industries, industryUrl, roles, services, serviceUrl, slug } from '../lib/content';
 
 const filters = [
-  ['All', 'grid', 'Explore how FlexoTech brings product design, software engineering, and delivery together.'],
+  ['All', 'grid', 'Explore how Belful Technologies brings product design, software engineering, and delivery together.'],
   ['Design', 'design', 'Define the product, prototype key workflows, and design interfaces around the people who use them.'],
   ['Development', 'code', 'Build responsive websites, mobile apps, AI workflows, and software around the way your business operates.'],
 ];
@@ -13,7 +13,7 @@ const groups = [
   ['Our Services', '/services/', 'Explore all services'],
   ['Hire Developers', '/hire/', 'Explore engineering roles'],
   ['Industries', '/industries/', 'Explore all industries'],
-  ['Company', '/about/', 'About FlexoTech'],
+  ['Company', '/about/', 'About Belful Technologies'],
 ];
 
 const icons = {
@@ -76,9 +76,9 @@ function MegaContent({ label, href, overview }) {
       links: industries.map(([title, summary]) => ({ title, summary, href: industryUrl(title), icon: 'grid' })),
     },
     Company: {
-      description: 'Meet FlexoTech, a Bangladesh-focused software company built for local and international collaboration.',
+      description: 'Meet Belful Technologies, a Bangladesh-focused software company built for local and international collaboration.',
       links: [
-        { title: 'About FlexoTech', summary: 'Our focus and how we work.', href: '/about/', icon: 'team' },
+        { title: 'About Belful Technologies', summary: 'Our focus and how we work.', href: '/about/', icon: 'team' },
         { title: 'Insights', summary: 'Practical guides for planning digital projects.', href: '/insights/', icon: 'design' },
         { title: 'Contact Us', summary: 'Tell us what you are working on.', href: '/contact/', icon: 'web' },
       ],

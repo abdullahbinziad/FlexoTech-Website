@@ -1,4 +1,6 @@
-# FlexoTech
+# Belful Technologies
+
+Website for Belful Technologies, a Belful Group company.
 
 The first release is a static Next.js site. Services, industry directory entries, hiring roles, and articles are maintained in `lib/content.js`. Each industry page has its own `app/industries/<slug>/page.jsx` file with its layout, copy, and SEO metadata.
 

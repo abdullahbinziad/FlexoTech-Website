@@ -27,7 +27,8 @@ export default function Home() {
       __html: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        name: 'FlexoTech',
+        name: 'Belful Technologies',
+        parentOrganization: { '@type': 'Organization', name: 'Belful Group' },
         url: new URL('/', siteUrl).href,
         description: 'Bangladesh-focused software design and development company.',
       }).replace(/</g, '\\u003c'),
@@ -97,10 +98,10 @@ export default function Home() {
     <Technologies />
     <section className="section tinted"><div className="wrap two-columns about-band">
       <div>
-        <p className="eyebrow"><i /> 04 / About FlexoTech</p>
+        <p className="eyebrow"><i /> 04 / About Belful Technologies</p>
         <h2>Rooted in Bangladesh.<br /> Open to the world.</h2>
-        <p className="intro">We’re building FlexoTech around the needs of Bangladeshi businesses, with a delivery model designed to work across borders.</p>
-        <a className="button outline" href="/about/">About FlexoTech</a>
+        <p className="intro">We’re building Belful Technologies around the needs of Bangladeshi businesses, with a delivery model designed to work across borders.</p>
+        <a className="button outline" href="/about/">About Belful Technologies</a>
       </div>
       <figure className="editorial-figure">
         <img className="editorial-image" src="/images/bangladesh-collaboration.webp" width="960" height="720" alt="Illustrative scene of software professionals reviewing a prototype in Dhaka" loading="lazy" decoding="async" />
