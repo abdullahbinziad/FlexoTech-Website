@@ -1,20 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { industries, industryUrl, roles, services, serviceUrl, slug } from '../lib/content';
+import { localize } from '@/lib/i18n';
 
-const filters = [
-  ['All', 'grid', 'Explore how Belful Technologies brings product design, software engineering, and delivery together.'],
-  ['Design', 'design', 'Define the product, prototype key workflows, and design interfaces around the people who use them.'],
-  ['Development', 'code', 'Build responsive websites, mobile apps, AI workflows, and software around the way your business operates.'],
-];
-
-const groups = [
-  ['Our Services', '/services/', 'Explore all services'],
-  ['Hire Developers', '/hire/', 'Explore engineering roles'],
-  ['Industries', '/industries/', 'Explore all industries'],
-  ['Company', '/about/', 'About Belful Technologies'],
-];
+const filterKeys = [['All', 'grid'], ['Design', 'design'], ['Development', 'code']];
 
 const icons = {
   grid: 'M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm12 0h6v6h-6z',
@@ -40,55 +29,37 @@ function MenuLink({ title, summary, href, icon }) {
   </a>;
 }
 
-function ServiceMenu({ overview }) {
+function ServiceMenu({ t, services, title, href, overview }) {
   const [filter, setFilter] = useState('All');
-  const [, , description] = filters.find(([label]) => label === filter);
+  const [, description] = t.filters[filter];
   return <div className="mega-grid">
     <div>
-      <div className="mega-filters" role="group" aria-label="Filter services">
-        {filters.map(([label, icon]) => <button type="button" key={label} aria-pressed={label === filter} onClick={() => setFilter(label)}>
-          <MenuIcon name={icon} />{label}
+      <div className="mega-filters" role="group" aria-label={t.filterServices}>
+        {filterKeys.map(([key, icon]) => <button type="button" key={key} aria-pressed={key === filter} onClick={() => setFilter(key)}>
+          <MenuIcon name={icon} />{t.filters[key][0]}
         </button>)}
       </div>
       <div className="mega-list" aria-live="polite">
         {services.filter((service) => filter === 'All' || service.category === filter)
-          .map((service) => <MenuLink key={service.title} {...service} href={serviceUrl(service)} />)}
+          .map((service) => <MenuLink key={service.href} {...service} />)}
       </div>
     </div>
     <div className="mega-overview">
-      <h2>Our Services</h2>
+      <h2>{title}</h2>
       <p>{description}</p>
-      <a className="text-link" href="/services/">{overview} <span aria-hidden="true">↗</span></a>
+      <a className="text-link" href={href}>{overview} <span aria-hidden="true">↗</span></a>
     </div>
   </div>;
 }
 
-function MegaContent({ label, href, overview }) {
-  if (label === 'Our Services') return <ServiceMenu overview={overview} />;
-
-  const menus = {
-    'Hire Developers': {
-      description: 'Find the engineering roles your project needs, from mobile development to AI and web platforms.',
-      links: Object.entries(roles).map(([title, jobs]) => ({ title, summary: jobs.slice(0, 3).join(' · '), href: '/hire/#' + slug(title), icon: 'team' })),
-    },
-    Industries: {
-      description: 'Explore the workflows that software can support across different sectors.',
-      links: industries.map(([title, summary]) => ({ title, summary, href: industryUrl(title), icon: 'grid' })),
-    },
-    Company: {
-      description: 'Meet Belful Technologies, a Bangladesh-focused software company built for local and international collaboration.',
-      links: [
-        { title: 'About Belful Technologies', summary: 'Our focus and how we work.', href: '/about/', icon: 'team' },
-        { title: 'Insights', summary: 'Practical guides for planning digital projects.', href: '/insights/', icon: 'design' },
-        { title: 'Contact Us', summary: 'Tell us what you are working on.', href: '/contact/', icon: 'web' },
-      ],
-    },
-  };
-  const { links, description } = menus[label];
+function MegaContent({ group, t, menus }) {
+  const { key, label, href, overview } = group;
+  if (key === 'services') return <ServiceMenu t={t} services={menus.services} title={label} href={href} overview={overview} />;
+  const { links, description } = menus[key];
 
   return <div className="mega-grid">
-    <div className={label === 'Industries' ? 'mega-list mega-industry-list' : 'mega-list'}>
-      {links.map((link) => <MenuLink key={link.title} {...link} />)}
+    <div className={key === 'industries' ? 'mega-list mega-industry-list' : 'mega-list'}>
+      {links.map((link) => <MenuLink key={link.href} {...link} />)}
     </div>
     <div className="mega-overview">
       <h2>{label}</h2>
@@ -98,7 +69,27 @@ function MegaContent({ label, href, overview }) {
   </div>;
 }
 
-export default function SiteNavigation() {
+// Text and links come from the server layout so this client bundle carries one language.
+export default function SiteNavigation({ lang, t, services, industries, roles, children }) {
+  const link = (path) => localize(lang, path);
+  const groupPaths = { services: '/services/', hire: '/hire/', industries: '/industries/', company: '/about/' };
+  const groups = Object.entries(groupPaths).map(([key, path]) => ({ key, href: link(path), label: t.groups[key][0], overview: t.groups[key][1] }));
+  const menus = {
+    services: services.map(({ title, summary, icon, category, href }) => ({ title, summary, icon, category, href })),
+    hire: {
+      description: t.groups.hire[2],
+      links: roles.map(({ id, title, jobs }) => ({ title, summary: jobs.slice(0, 3).join(' · '), href: link('/hire/#' + id), icon: 'team' })),
+    },
+    industries: {
+      description: t.groups.industries[2],
+      links: industries.map(({ name, summary, href }) => ({ title: name, summary, href, icon: 'grid' })),
+    },
+    company: {
+      description: t.groups.company[2],
+      links: t.companyLinks.map(([title, summary, path], index) => ({ title, summary, href: link(path), icon: ['team', 'design', 'web'][index] })),
+    },
+  };
+
   const navigation = useRef(null);
   const hoverClose = useRef(null);
 
@@ -147,26 +138,27 @@ export default function SiteNavigation() {
   }
 
   return <div className="navigation" ref={navigation} onClick={closeOnLink}>
-    <nav className="desktop-nav" aria-label="Main navigation">
-      <a href="/work/">Case Studies</a>
-      <a href="/services/ai-development-services/">AI Services</a>
-      {groups.map(([label, href, overview]) => <details className="mega-dropdown" name="desktop-menu" key={label}
+    <nav className="desktop-nav" aria-label={t.main}>
+      <a href={link('/work/')}>{t.caseStudies}</a>
+      <a href={link('/services/ai-development-services/')}>{t.aiServices}</a>
+      {groups.map((group) => <details className="mega-dropdown" name="desktop-menu" key={group.key}
         onPointerOver={openOnHover} onPointerOut={closeAfterHover}>
-        <summary>{label} <span className="chevron" aria-hidden="true" /></summary>
-        <div className="mega-panel"><div className="wrap"><MegaContent label={label} href={href} overview={overview} /></div></div>
+        <summary>{group.label} <span className="chevron" aria-hidden="true" /></summary>
+        <div className="mega-panel"><div className="wrap"><MegaContent group={group} t={t} menus={menus} /></div></div>
       </details>)}
     </nav>
-    <a className="button outline desktop-contact" href="/contact/">Contact Us <span aria-hidden="true">↗</span></a>
+    <a className="button outline desktop-contact" href={link('/contact/')}>{t.contact} <span aria-hidden="true">↗</span></a>
     <details className="mobile-nav">
-      <summary className="button outline">Menu <span className="chevron" aria-hidden="true" /></summary>
-      <nav className="mobile-panel" aria-label="Mobile navigation">
-        <a href="/work/">Case Studies</a>
-        <a href="/services/ai-development-services/">AI Services</a>
-        {groups.map(([label, href, overview]) => <details className="mobile-group" name="mobile-menu" key={label}>
-          <summary>{label} <span className="chevron" aria-hidden="true" /></summary>
-          <MegaContent label={label} href={href} overview={overview} />
+      <summary className="button outline">{t.menu} <span className="chevron" aria-hidden="true" /></summary>
+      <nav className="mobile-panel" aria-label={t.mobile}>
+        <a href={link('/work/')}>{t.caseStudies}</a>
+        <a href={link('/services/ai-development-services/')}>{t.aiServices}</a>
+        {groups.map((group) => <details className="mobile-group" name="mobile-menu" key={group.key}>
+          <summary>{group.label} <span className="chevron" aria-hidden="true" /></summary>
+          <MegaContent group={group} t={t} menus={menus} />
         </details>)}
-        <a href="/contact/">Contact Us</a>
+        <a href={link('/contact/')}>{t.contact}</a>
+        {children}
       </nav>
     </details>
   </div>;

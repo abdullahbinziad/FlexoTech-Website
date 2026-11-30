@@ -1,4 +1,4 @@
-import { siteUrl } from '../lib/content';
+import { siteUrl } from '@/lib/content';
 
 export const dynamic = 'force-static';
 

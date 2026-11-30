@@ -42,7 +42,7 @@ function LogoRow({ entries, moving, reverse }) {
   </div>;
 }
 
-export default function ClientLogos() {
+export default function ClientLogos({ t }) {
   const demo = clients.length === 0;
   const entries = demo ? demoLogos : clients;
 
@@ -54,13 +54,13 @@ export default function ClientLogos() {
     <div className="wrap">
       <div className="client-logos-heading">
         <div>
-          <p className="eyebrow"><i /> {demo ? 'Design preview' : 'Our clients'}</p>
-          <h2 id="client-logos-heading">{demo ? 'Demo logos' : 'Companies we’ve worked with'}</h2>
-          {demo && <p className="client-logos-note">These sample designs illustrate the logo layout.</p>}
+          <p className="eyebrow"><i /> {demo ? t.demoEyebrow : t.eyebrow}</p>
+          <h2 id="client-logos-heading">{demo ? t.demoTitle : t.title}</h2>
+          {demo && <p className="client-logos-note">{t.demoNote}</p>}
         </div>
         {moving && <label className="client-motion-control">
           <input className="client-motion" type="checkbox" />
-          Pause logo scroll
+          {t.pause}
         </label>}
       </div>
       <div className={moving ? 'client-logo-rows client-logo-marquee' : 'client-logo-rows'}>

@@ -3,25 +3,10 @@
 import { useEffect, useState } from 'react';
 import './home-hero.css';
 
-const messages = [
-  {
-    title: 'digital product.',
-    description: 'Websites, mobile apps, and custom software for Bangladeshi businesses and international teams.',
-    style: 'accent',
-  },
-  {
-    title: 'web experience.',
-    description: 'Give your customers a fast, easy-to-use website that works across devices.',
-    style: 'editorial',
-  },
-  {
-    title: 'smart workflow.',
-    description: 'Connect your tools and automate repetitive work so your team can focus on customers.',
-    style: 'outline',
-  },
-];
+const styles = ['accent', 'editorial', 'outline'];
 
-export default function HeroHeadline() {
+export default function HeroHeadline({ t, contactHref }) {
+  const messages = t.messages.map(([title, description], index) => ({ title, description, style: styles[index] }));
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -45,9 +30,9 @@ export default function HeroHeadline() {
   return (
     <section className="hero">
       <div className="wrap hero-type">
-        <p className="eyebrow"><i /> Bangladesh · Software design &amp; development</p>
+        <p className="eyebrow"><i /> {t.eyebrow}</p>
         <h1>
-          Build your next{' '}
+          {t.lead}{' '}
           <span className="hero-type-stack">
             {messages.map((message, index) => (
               <span key={message.style} data-style={message.style} data-active={index === active}>
@@ -64,8 +49,8 @@ export default function HeroHeadline() {
           ))}
         </p>
         <div className="hero-actions">
-          <a className="button primary" href="/contact/">Discuss Your Project <span aria-hidden="true">↗</span></a>
-          <a className="button outline" href="#services">Explore Services <span aria-hidden="true">↓</span></a>
+          <a className="button primary" href={contactHref}>{t.primary} <span aria-hidden="true">↗</span></a>
+          <a className="button outline" href="#services">{t.secondary} <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>

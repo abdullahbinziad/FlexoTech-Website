@@ -1,6 +1,6 @@
 body:has(> main > .hero) { --hero-header-height: 79px; }
 
-@media (max-width: 1120px) {
+@media (max-width: 1260px) {
   body:has(> main > .hero) { --hero-header-height: 77px; }
 }
 
@@ -21,11 +21,11 @@ body:has(> main > .hero) { --hero-header-height: 79px; }
   box-shadow: 0 5px 24px var(--shadow);
 }
 
-.header[data-scrolled="false"]:has(+ main > .hero) :is(.brand, .desktop-contact, .mobile-nav > summary) {
+.header[data-scrolled="false"]:has(+ main > .hero) :is(.brand, .desktop-contact, .mobile-nav > summary, .nav-wrap > .language-switch) {
   color: var(--on-navy);
 }
 
-.header[data-scrolled="false"]:has(+ main > .hero) :is(.desktop-contact, .mobile-nav > summary) {
+.header[data-scrolled="false"]:has(+ main > .hero) :is(.desktop-contact, .mobile-nav > summary, .nav-wrap > .language-switch) {
   border-color: var(--navy-muted);
   background: color-mix(in srgb, var(--on-navy) 10%, transparent);
 }
@@ -91,7 +91,7 @@ body:has(> main > .hero) { --hero-header-height: 79px; }
 
 .hero-type h1 [data-style="accent"] { color: var(--navy-muted); }
 .hero-type h1 [data-style="editorial"] {
-  font-family: Georgia, serif;
+  font-family: Georgia, var(--font-bengali), serif;
   font-style: italic;
   font-weight: 400;
   letter-spacing: -.075em;
@@ -128,3 +128,6 @@ body:has(> main > .hero) { --hero-header-height: 79px; }
   from { opacity: .65; transform: var(--hero-entry); }
   to { opacity: 1; transform: none; }
 }
+
+/* Bangla words are wider; a smaller headline keeps it to three lines. */
+:lang(bn) .hero-type h1 { font-size: clamp(32px, 7.2vw, 96px); }

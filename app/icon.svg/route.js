@@ -1,4 +1,4 @@
-import { palette } from '../../lib/theme';
+import { palette } from '@/lib/theme';
 
 export const dynamic = 'force-static';
 
